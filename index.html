@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kage</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kage">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#0a0a0c;--s1:#1c1c20;--s2:#26262c;--text:#fff;--dim:#9d9da8;--line:#2e2e36;--acc:#2f7bff;--vio:#7c5cff;--green:#35e0a1;--red:#ff5d73}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:calc(env(safe-area-inset-top) + 14px) 16px 60px;font-variant-numeric:tabular-nums}
+h1{font-size:32px;margin:0}.sub{color:var(--dim);margin:2px 0 14px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.asta{border:1px solid var(--acc);background:linear-gradient(135deg,rgba(47,123,255,.16),rgba(124,92,255,.12)),var(--s1);box-shadow:0 0 22px rgba(47,123,255,.25);position:relative}
+.asta:before,.asta:after{content:"";position:absolute;width:14px;height:14px;border-color:var(--acc);border-style:solid}
+.asta:before{top:-1px;left:-1px;border-width:2px 0 0 2px;border-top-left-radius:18px}
+.asta:after{bottom:-1px;right:-1px;border-width:0 2px 2px 0;border-bottom-right-radius:18px}
+.asta .ttl{letter-spacing:3px;font-size:12px;color:#9cc2ff;font-weight:800}
+.asta .flex{display:flex;gap:14px;margin-top:10px;align-items:center}
+.asta img{width:72px;height:96px;object-fit:cover;border-radius:14px;border:1px solid var(--acc)}
+.seg{display:flex;background:#111114;border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;color:var(--dim);padding:11px 2px;border-radius:10px;font-size:14px;font-weight:700}
+.seg button.on{background:var(--s2);color:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.seg small{display:block;font-size:11px;color:var(--dim);font-weight:600}
+input,select{width:100%;background:#111114;border:1px solid var(--line);border-radius:12px;color:#fff;padding:13px;font-size:16px;margin-top:6px}
+label{display:block;color:var(--dim);font-size:13px;margin-top:12px}
+.weekhead{display:flex;align-items:center;gap:10px}
+.weekhead button{border:1px solid var(--line);background:var(--s2);color:#fff;border-radius:10px;width:38px;height:38px;font-size:18px}
+.weekhead button:disabled{opacity:.35}
+.bigtotal{font-size:40px;font-weight:800;margin:8px 0 2px}
+.dim{color:var(--dim);font-size:13px}
+.vias{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.via{border:1px solid var(--line);background:#111114;border-radius:14px;padding:12px;text-align:left;color:#fff}
+.via.on{border-color:var(--acc);box-shadow:0 0 12px rgba(47,123,255,.4)}
+.via b{font-size:18px}.via span{display:block;color:var(--dim);font-size:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--s2);color:var(--dim);border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px}
+.chip.on{color:#fff;border-color:var(--acc)}
+.day{margin-top:16px}.day h3{margin:0 0 4px;font-size:16px}.day h3 span{color:var(--dim);font-weight:600;font-size:13px}
+.item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.nm{font-weight:700}.meta{color:var(--dim);font-size:12px;margin-top:2px}
+.amt{margin-left:auto;font-weight:800;font-size:17px;white-space:nowrap}
+.in{color:var(--green)}.out{color:var(--red)}
+.iconbtn{border:0;background:transparent;color:var(--dim);font-size:17px;padding:6px}
+.viachip{border:1px solid var(--line);background:#111114;color:#9cc2ff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;margin-top:5px}
+.prompt{margin-top:6px;font-size:13px;color:var(--dim)}
+.prompt button{border:1px solid var(--acc);background:transparent;color:#9cc2ff;border-radius:999px;padding:5px 12px;font-weight:700;margin-left:6px}
+.btn{border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:800;width:100%}
+.btn-acc{background:var(--acc);color:#fff}.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--dim)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.empty{color:var(--dim);text-align:center;padding:24px 8px}
+.toast{background:#12325e;border:1px solid var(--acc);border-radius:14px;padding:13px 15px;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.toast button{margin-left:auto;border:0;background:transparent;color:#fff;font-size:16px}
+.bd{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.bd:last-child{border-bottom:0;font-weight:800;font-size:18px}
+.err{color:var(--red);font-size:13px;margin-top:8px}
+.linkbtn{border:0;background:transparent;color:#9cc2ff;font-weight:700;padding:6px 0;font-size:14px}
+.confirm{background:#2a1418;border:1px solid var(--red);border-radius:12px;padding:12px;margin-top:8px}
+</style></head><body>
+<h1>Kage</h1><div class="sub">Zelle · PayPal · Cash App</div>
+<div id="toast"></div>
+<div class="card asta"><div class="ttl">ASTA · SISTEMA</div>
+<div class="flex"><img src="icon-180.png" alt="Asta"><div>Registro manual, tanque: anotas tú a mano y tus datos viven solo en este teléfono. Nada sale de aquí.</div></div></div>
+<div class="card"><div class="seg" id="accSeg"></div></div>
+<div class="card"><div class="seg" id="tabSeg"></div>
+<div id="searchWrap" style="margin-top:12px"><input id="search" placeholder="Buscar por nombre"></div>
+<div id="content"></div></div>
+<div id="formWrap"></div>
+<script>
+const KEY='kage_manual_v2';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"payments":[],"bases":{},"senderVias":{}}');
+let acc='zelle',tab='entra',viaFilter='todos',weekOffset=0,query='',editing=null,confirmDel=null,baseEdit=false;
+const $=id=>document.getElementById(id);
+const accName={zelle:'Zelle',paypal:'PayPal',cashapp:'Cash App'};
+const viaName={correo:'Correo',numero:'Número',sin_clasificar:'Sin clasificar'};
+const money=c=>(c<0?'-$':'$')+(Math.abs(c)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function toast(msg){$('toast').innerHTML='<div class="toast">'+msg+'<button onclick="document.getElementById(\'toast\').innerHTML=\'\'">✕</button></div>'}
+function mondayOf(ts){const d=new Date(ts);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
+function weekStart(){return mondayOf(Date.now())+weekOffset*7*864e5}
+const fmtD=ts=>new Date(ts).toLocaleDateString('es',{day:'numeric',month:'short'});
+const fmtFull=ts=>new Date(ts).toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'});
+const fmtT=ts=>new Date(ts).toLocaleTimeString('es',{hour:'numeric',minute:'2-digit',second:'2-digit'});
+function accPayments(){return db.payments.filter(p=>p.acc===acc)}
+function totalActual(){const b=db.bases[acc]?db.bases[acc].cents:0;
+ return b+accPayments().reduce((s,p)=>s+(p.dir==='entra'?p.cents:-p.cents),0)}
+function render(){
+ $('accSeg').innerHTML=Object.keys(accName).map(a=>'<button data-a="'+a+'" class="'+(a===acc?'on':'')+'">'+accName[a]+'<small>'+db.payments.filter(p=>p.acc===a).length+' pagos</small></button>').join('');
+ const ps=accPayments();
+ $('tabSeg').innerHTML=
+  '<button data-t="entra" class="'+(tab==='entra'?'on':'')+'">Entran<small>'+ps.filter(p=>p.dir==='entra').length+'</small></button>'+
+  '<button data-t="sale" class="'+(tab==='sale'?'on':'')+'">Salen<small>'+ps.filter(p=>p.dir==='sale').length+'</small></button>'+
+  '<button data-t="total" class="'+(tab==='total'?'on':'')+'">Total actual<small>'+money(totalActual())+'</small></button>';
+ $('searchWrap').style.display=tab==='total'?'none':'block';
+ $('content').innerHTML=tab==='total'?renderTotal():renderWeek();
+}
+function renderTotal(){
+ const ps=accPayments(),b=db.bases[acc]?db.bases[acc].cents:0;
+ const sin=ps.filter(p=>p.dir==='entra'),sout=ps.filter(p=>p.dir==='sale');
+ const sum=a=>a.reduce((s,p)=>s+p.cents,0);
+ const last=[...ps].sort((a,b2)=>b2.ts-a.ts).slice(0,20);
+ return '<div style="margin-top:14px">'+
+ '<div class="bd"><span>Base ajustada</span><span>'+money(b)+'</span></div>'+
+ '<div class="bd"><span>Entran ('+sin.length+')</span><span class="in">+'+money(sum(sin))+'</span></div>'+
+ '<div class="bd"><span>Salen ('+sout.length+')</span><span class="out">-'+money(sum(sout))+'</span></div>'+
+ '<div class="bd"><span>Total actual</span><span>'+money(totalActual())+'</span></div></div>'+
+ '<div class="row" style="margin-top:14px"><button class="btn btn-acc" onclick="openForm(\'entra\')">Entró dinero</button>'+
+ '<button class="btn btn-ghost" onclick="openForm(\'sale\')">Salió dinero</button></div>'+
+ '<h3 style="margin:20px 0 4px">Últimos movimientos</h3>'+
+ (last.length?last.map(p=>rowHtml(p,true)).join(''):'<div class="empty">Sin movimientos todavía.</div>');
+}
+function renderWeek(){
+ const ws=weekStart(),we=ws+7*864e5;
+ let ps=accPayments().filter(p=>p.dir===tab&&p.ts>=ws&&p.ts<we);
+ const base=db.bases[acc];
+ const isAnchor=base&&base.weekFrom===ws&&tab==='entra';
+ const nuevo=ps.reduce((s,p)=>s+p.cents,0);
+ const total=isAnchor?base.cents+nuevo:(tab==='sale'?-nuevo:nuevo);
+ const label=weekOffset===0?'Esta semana':weekOffset===-1?'Semana pasada':fmtD(ws)+' – '+fmtFull(we-864e5);
+ let h='<div class="weekhead" style="margin-top:16px"><button onclick="moveWeek(-1)">‹</button><div><b>'+label+'</b><div class="dim">'+fmtD(ws)+' – '+fmtFull(we-864e5)+'</div></div>'+
+ '<button onclick="moveWeek(1)" '+(weekOffset>=0?'disabled':'')+'>›</button></div>';
+ if(weekOffset!==0)h+='<button class="linkbtn" onclick="weekOffset=0;render()">Volver a esta semana</button>';
+ h+='<div class="bigtotal">'+money(total)+'</div><div class="dim">'+ps.length+' '+(tab==='entra'?'entradas':'salidas')+' esta semana</div>';
+ if(isAnchor)h+='<div class="dim" style="margin-top:4px">Base '+money(base.cents)+' + '+money(nuevo)+' nuevo</div>';
+ if(tab==='entra'){
+   if(baseEdit){h+='<label>Base ajustada de '+accName[acc]+' ($)</label><input id="baseAmt" type="number" inputmode="decimal" step="0.01" value="'+(base?base.cents/100:'')+'">'+
+    '<div class="dim" style="margin-top:6px">Lo que ya está incluido en la base no se anota otra vez, pa\' no duplicar.</div>'+
+    '<div class="row" style="margin-top:12px"><button class="btn btn-ghost" onclick="baseEdit=false;render()">Cancelar</button><button class="btn btn-acc" onclick="saveBase()">Guardar base</button></div>';}
+   else h+='<button class="linkbtn" onclick="baseEdit=true;render()">'+(base?'Editar base':'Poner base')+'</button>';
+ }
+ if(acc==='zelle'){
+   const vias=['correo','numero','sin_clasificar'];
+   h+='<div class="dim" style="margin:14px 0 8px">Por vía'+(isAnchor?', solo lo nuevo desde el ajuste':'')+'</div><div class="vias">'+
+   vias.map(v=>{const a=ps.filter(p=>(p.via||'sin_clasificar')===v);
+     return '<button class="via '+(viaFilter===v?'on':'')+'" onclick="toggleVia(\''+v+'\')"><span>'+viaName[v]+'</span><b>'+money(a.reduce((s,p)=>s+p.cents,0))+'</b><span>'+a.length+' pagos</span></button>'}).join('')+'</div>'+
+   '<div class="chips">'+['todos',...vias].map(v=>'<button class="chip '+(viaFilter===v?'on':'')+'" onclick="viaFilter=\''+v+'\';render()">'+(v==='todos'?'Todos':viaName[v])+'</button>').join('')+'</div>';
+   if(viaFilter!=='todos')ps=ps.filter(p=>(p.via||'sin_clasificar')===viaFilter);
+ }
+ if(query.trim().length>=2){
+   const all=accPayments().filter(p=>p.dir===tab&&norm(p.name).includes(norm(query))).sort((a,b)=>b.ts-a.ts);
+   return h+'<h3 style="margin:18px 0 4px">'+all.length+' resultados · '+money(all.reduce((s,p)=>s+p.cents,0))+'</h3>'+
+    (all.length?all.map(p=>rowHtml(p,true)).join(''):'<div class="empty">Nada con ese nombre.</div>');
+ }
+ const names=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+ let any=false;
+ for(let i=0;i<7;i++){const ds=ws+i*864e5,de=ds+864e5;
+   const day=ps.filter(p=>p.ts>=ds&&p.ts<de).sort((a,b)=>b.ts-a.ts);
+   if(!day.length)continue;any=true;
+   const dtot=day.reduce((s,p)=>s+p.cents,0);
+   const today=mondayOf(Date.now())+((new Date().getDay()+6)%7)*864e5===ds&&weekOffset===0;
+   h+='<div class="day"><h3>'+names[i]+' <span>'+fmtD(ds)+(today?' · Hoy':'')+' · '+money(tab==='sale'?-dtot:dtot)+'</span></h3>'+
+      day.map(p=>rowHtml(p,false)).join('')+'</div>';}
+ if(!any)h+='<div class="empty">'+(tab==='entra'?'Sin entradas esta semana. Toca Entró dinero en Total actual pa\' anotar.':'Sin salidas esta semana.')+'</div>';
+ h+='<button class="btn btn-acc" style="margin-top:16px" onclick="openForm(\''+tab+'\')">'+(tab==='entra'?'Anotar entrada':'Anotar salida')+'</button>';
+ return h;
+}
+function rowHtml(p,withDate){
+ const meta=(withDate?fmtD(p.ts)+' · ':'')+fmtT(p.ts)+(withDate?' · '+(p.dir==='entra'?'entró':'salió'):'')+(p.note?' · '+p.note:'');
+ let viaHtml='';
+ if(acc==='zelle'){
+   if(!p.via||p.via==='sin_clasificar')viaHtml='<div class="prompt">¿Por dónde '+(p.dir==='entra'?'entró':'salió')+'?<button onclick="setVia('+p.id+',\'correo\')">Correo</button><button onclick="setVia('+p.id+',\'numero\')">Número</button></div>';
+   else viaHtml='<button class="viachip" onclick="cycleVia('+p.id+')">'+viaName[p.via]+'</button>';
+ }else viaHtml='<span class="viachip">'+accName[acc]+'</span>';
+ let h='<div class="item"><div><div class="nm">'+p.name+'</div><div class="meta">'+meta+'</div>'+viaHtml+'</div>'+
+ '<div class="amt '+(p.dir==='entra'?'in':'out')+'">'+(p.dir==='entra'?'+':'-')+money(p.cents)+'</div>'+
+ '<button class="iconbtn" onclick="openForm(\''+p.dir+'\','+p.id+')">✎</button>'+
+ '<button class="iconbtn" onclick="confirmDel='+p.id+';render()">🗑</button></div>';
+ if(confirmDel===p.id)h+='<div class="confirm">¿Borrar este '+(p.dir==='entra'?'pago':'envío')+' del registro?<div class="row" style="margin-top:10px"><button class="btn btn-ghost" onclick="confirmDel=null;render()">No</button><button class="btn btn-acc" onclick="delPay('+p.id+')">Sí, borrar</button></div></div>';
+ return h;
+}
+function moveWeek(d){weekOffset=Math.min(0,weekOffset+d);render()}
+function toggleVia(v){viaFilter=viaFilter===v?'todos':v;render()}
+function setVia(id,v){const p=db.payments.find(x=>x.id===id);if(!p)return;
+ p.via=v;const k=norm(p.name);
+ if(v==='sin_clasificar')delete db.senderVias[k];else db.senderVias[k]=v;
+ db.payments.forEach(x=>{if(x.acc==='zelle'&&x.dir===p.dir&&norm(x.name)===k&&(!x.via||x.via==='sin_clasificar'))x.via=v});
+ save();render();toast('Vía guardada: '+viaName[v]+'.')}
+function cycleVia(id){const p=db.payments.find(x=>x.id===id);const order=['correo','numero','sin_clasificar'];
+ setVia(id,order[(order.indexOf(p.via||'sin_clasificar')+1)%3])}
+function delPay(id){db.payments=db.payments.filter(p=>p.id!==id);confirmDel=null;save();render();toast('Pago borrado.')}
+function saveBase(){const v=parseFloat($('baseAmt').value);
+ if(isNaN(v)||v<0){toast('Monto de base no válido.');return}
+ const prev=db.bases[acc];
+ db.bases[acc]={cents:Math.round(v*100),weekFrom:prev?prev.weekFrom:mondayOf(Date.now())};
+ baseEdit=false;save();render();toast('Base ajustada a '+money(db.bases[acc].cents)+'.')}
+function openForm(dir,id){
+ editing=id||null;const p=id?db.payments.find(x=>x.id===id):null;
+ const now=p?new Date(p.ts):new Date();
+ const pad=n=>String(n).padStart(2,'0');
+ const dateVal=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+ const timeVal=pad(now.getHours())+':'+pad(now.getMinutes());
+ $('formWrap').innerHTML='<div class="card" id="formCard"><h3 style="margin:0">'+(p?'Editar pago':dir==='entra'?'Anotar entrada':'Anotar salida')+' · '+accName[acc]+'</h3>'+
+ '<label>'+(dir==='entra'?'Nombre de quien envió':'Nombre de quien recibió')+'</label><input id="fName" value="'+(p?p.name.replace(/"/g,'&quot;'):'')+'">'+
+ '<label>Monto ($)</label><input id="fAmt" type="number" inputmode="decimal" step="0.01" min="0" value="'+(p?p.cents/100:'')+'">'+
+ '<label>Fecha</label><input id="fDate" type="date" value="'+dateVal+'">'+
+ '<label>Hora</label><input id="fTime" type="time" value="'+timeVal+'">'+
+ (acc==='zelle'?'<label>Vía</label><select id="fVia">'+['sin_clasificar','correo','numero'].map(v=>'<option value="'+v+'"'+(p&&p.via===v?' selected':'')+'>'+viaName[v]+'</option>').join('')+'</select>':'')+
+ '<label>Nota (opcional)</label><input id="fNote" value="'+(p&&p.note?p.note.replace(/"/g,'&quot;'):'')+'">'+
+ '<div class="err" id="fErr"></div>'+
+ '<div class="row" style="margin-top:16px"><button class="btn btn-ghost" onclick="closeForm()">Cancelar</button>'+
+ '<button class="btn btn-acc" onclick="saveForm(\''+dir+'\')">'+(p?'Guardar cambios':dir==='entra'?'Guardar pago':'Guardar envío')+'</button></div></div>';
+ $('formCard').scrollIntoView({behavior:'smooth'});
+}
+function closeForm(){$('formWrap').innerHTML='';editing=null}
+function saveForm(dir){
+ const name=$('fName').value.trim(),amt=parseFloat($('fAmt').value);
+ if(!name){$('fErr').textContent='Pon el nombre.';return}
+ if(!(amt>0)){$('fErr').textContent='Pon un monto mayor que cero.';return}
+ const ts=new Date($('fDate').value+'T'+($('fTime').value||'00:00')).getTime();
+ if(isNaN(ts)){$('fErr').textContent='Fecha u hora no válida.';return}
+ let note=$('fNote').value.trim();if(['.','N/A','n/a'].includes(note))note='';
+ let via=acc==='zelle'?$('fVia').value:undefined;
+ if(acc==='zelle'){const k=norm(name);
+   if(via==='sin_clasificar'&&db.senderVias[k])via=db.senderVias[k];
+   else if(via!=='sin_clasificar')db.senderVias[k]=via;}
+ if(editing){const p=db.payments.find(x=>x.id===editing);
+   Object.assign(p,{name,cents:Math.round(amt*100),ts,note,via});toast('Pago actualizado.');}
+ else{db.payments.push({id:Date.now(),acc,dir,name,cents:Math.round(amt*100),ts,note,via});
+   toast(dir==='entra'?'Pago anotado.':'Envío anotado.');}
+ save();closeForm();render();
+}
+$('accSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ acc=b.dataset.a;tab='entra';viaFilter='todos';query='';$('search').value='';weekOffset=0;closeForm();baseEdit=false;confirmDel=null;render()};
+$('tabSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;confirmDel=null;render()};
+$('search').oninput=e=>{query=e.target.value;render();const s=$('search');s.focus();s.setSelectionRange(s.value.length,s.value.length)};
+render();
+</script></body></html>
